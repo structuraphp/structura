@@ -82,13 +82,13 @@ class ToOnlyDependOnFunctionTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>%s</promote> must only depend on functions %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on functions <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'strtoupper, date_create, mb_.+',
                     'array_merge',
                 ),
                 sprintf(
-                    'Resource <promote>%s</promote> must only depend on functions %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on functions <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'strtoupper, date_create, mb_.+',
                     'strtolower',
@@ -138,13 +138,13 @@ class ToOnlyDependOnFunctionTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>%s</promote> must only depend on functions %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on functions <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'strtoupper, date_create, mb_.+',
                     'array_merge',
                 ),
                 \sprintf(
-                    'Resource <promote>%s</promote> must only depend on functions %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on functions <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'strtoupper, date_create, mb_.+',
                     'strtolower',

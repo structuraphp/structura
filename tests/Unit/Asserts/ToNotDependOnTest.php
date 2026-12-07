@@ -98,22 +98,22 @@ final class ToNotDependOnTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'ArrayAccess',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'Depend\Bar',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'Exception',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'Stringable',
                 ),
@@ -173,25 +173,25 @@ final class ToNotDependOnTest extends TestCase
             $rules,
             [
                 sprintf(
-                    'Resource <promote>%s</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'ArrayAccess',
                 ),
                 sprintf(
-                    'Resource <promote>%s</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'Depend\Bar',
                 ),
                 sprintf(
-                    'Resource <promote>%s</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'Exception',
                 ),
                 sprintf(
-                    'Resource <promote>%s</promote> must not depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must not depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'ArrayAccess, Exception, Stringable, Depend\(Bar|Baz)',
                     'Stringable',
@@ -269,7 +269,7 @@ final class ToNotDependOnTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>Foo</promote> must not depend on these namespaces %s, %s but depends on <fire>%s</fire>',
+                'Resource <promote>Foo</promote> must not depend on these namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                 ArrayAccess::class,
                 Stringable::class,
                 ArrayAccess::class,
@@ -287,7 +287,7 @@ final class ToNotDependOnTest extends TestCase
 
         self::assertRulesViolation(
             $rules,
-            'Resource <promote>Foo</promote> must not depend on these namespaces Depend\Bar but depends on <fire>Depend\Bar</fire>',
+            'Resource <promote>Foo</promote> must not depend on these namespaces <promote>Depend\Bar</promote> but depends on <fire>Depend\Bar</fire>',
         );
     }
 }

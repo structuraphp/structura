@@ -78,7 +78,7 @@ final class ToOnlyDependOnPhpDocTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces %s, %s but depends on <fire>%s</fire>',
+                'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                 ArrayAccess::class,
                 'Acme\.*',
                 $violation,
@@ -129,13 +129,13 @@ final class ToOnlyDependOnPhpDocTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces %s, %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                     ArrayAccess::class,
                     'Acme\.*',
                     'Forbidden\Bar',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces %s, %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                     ArrayAccess::class,
                     'Acme\.*',
                     'Forbidden\Baz',
@@ -191,7 +191,7 @@ final class ToOnlyDependOnPhpDocTest extends TestCase
 
         self::assertRulesViolation(
             $rules,
-            'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces ArrayAccess but depends on <fire>Countable</fire>',
+            'Resource <promote>Foo</promote> must only depend on these phpDoc namespaces <promote>ArrayAccess</promote> but depends on <fire>Countable</fire>',
             7,
         );
     }

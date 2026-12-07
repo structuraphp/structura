@@ -62,7 +62,7 @@ final readonly class ToNotDependOnPhpDoc implements ExprScriptInterface
         foreach ($violations as $violation => $line) {
             $results[] = new ViolationValueObject(
                 \sprintf(
-                    'Resource <promote>%s</promote> must not depend on these phpDoc namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must not depend on these phpDoc namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $description->getResourceName(),
                     $unauthorizedDependence,
                     $violation,

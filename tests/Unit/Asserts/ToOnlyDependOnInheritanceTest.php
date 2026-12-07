@@ -77,7 +77,7 @@ final class ToOnlyDependOnInheritanceTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>Foo</promote> must only extend classes from these namespaces %s, %s but extends <fire>%s</fire>',
+                'Resource <promote>Foo</promote> must only extend classes from these namespaces <promote>%s, %s</promote> but extends <fire>%s</fire>',
                 ControllerBase::class,
                 'Dependencies\Acme\.*',
                 'BadExtends',
@@ -109,13 +109,13 @@ final class ToOnlyDependOnInheritanceTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only extend classes from these namespaces %s, %s but extends <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only extend classes from these namespaces <promote>%s, %s</promote> but extends <fire>%s</fire>',
                     ControllerBase::class,
                     'Dependencies\Acme\.*',
                     'BadExtends2',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only extend classes from these namespaces %s, %s but extends <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only extend classes from these namespaces <promote>%s, %s</promote> but extends <fire>%s</fire>',
                     ControllerBase::class,
                     'Dependencies\Acme\.*',
                     'BadExtends1',

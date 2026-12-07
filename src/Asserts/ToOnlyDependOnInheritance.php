@@ -58,7 +58,7 @@ final readonly class ToOnlyDependOnInheritance implements ExprInterface
         foreach ($violations as $violation) {
             $results[] = new ViolationValueObject(
                 \sprintf(
-                    'Resource <promote>%s</promote> must only extend classes from these namespaces %s but extends <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only extend classes from these namespaces <promote>%s</promote> but extends <fire>%s</fire>',
                     $class->getResourceName(),
                     $authorisedDependence,
                     $violation,

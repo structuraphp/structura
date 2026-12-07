@@ -58,7 +58,7 @@ final readonly class ToOnlyDependOnAttribute implements ExprInterface
         foreach ($violations as $violation) {
             $results[] = new ViolationValueObject(
                 \sprintf(
-                    'Resource <promote>%s</promote> must only use attributes from these namespaces %s but uses attributes <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only use attributes from these namespaces <promote>%s</promote> but uses attributes <fire>%s</fire>',
                     $class->getResourceName(),
                     $authorisedDependence,
                     $violation,
