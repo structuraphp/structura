@@ -35,7 +35,7 @@ final readonly class ToBeReadonly implements ExprInterface
         return [
             new ViolationValueObject(
                 \sprintf(
-                    'Resource <promote>%s</promote> must be a read-only class',
+                    'Resource <promote>%s</promote> must be a readonly class',
                     $class->getResourceName(),
                 ),
                 $this::class,
