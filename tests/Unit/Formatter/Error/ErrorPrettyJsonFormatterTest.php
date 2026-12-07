@@ -153,4 +153,20 @@ class ErrorPrettyJsonFormatterTest extends TestCase
         $decoded = json_decode($buffer->fetch(), true);
         self::assertArrayNotHasKey('tolerated', $decoded['assertion_detail']);
     }
+
+    public function testInvalidUtf8IsSubstitutedInsteadOfEmptyingTheOutput(): void
+    {
+        $buffer = new BufferedOutput();
+
+        (new ErrorPrettyJsonFormatter())->formatErrors(
+            FormatterDataProvider::makeOneViolation(pathname: "caf\xE9.php", message: "caf\xE9"),
+            $buffer,
+        );
+
+        /** @var array{errors: array<int, array{message: string, file: string}>} $decoded */
+        $decoded = json_decode($buffer->fetch(), true);
+
+        self::assertSame("caf\u{FFFD}", $decoded['errors'][0]['message']);
+        self::assertSame("caf\u{FFFD}.php", $decoded['errors'][0]['file']);
+    }
 }

@@ -53,7 +53,7 @@ class ErrorGitlabFormatter implements ErrorFormatterInterface
         }
 
         $output->writeln(
-            (string) json_encode($issues, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+            (string) json_encode($issues, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
             OutputInterface::OUTPUT_RAW,
         );
 

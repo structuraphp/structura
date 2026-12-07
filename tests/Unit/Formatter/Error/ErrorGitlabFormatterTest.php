@@ -92,4 +92,20 @@ class ErrorGitlabFormatterTest extends TestCase
         self::assertStringContainsString('"path": "src/Foo.php"', $json);
         self::assertStringContainsString('"description": "Résumé"', $json);
     }
+
+    public function testInvalidUtf8IsSubstitutedInsteadOfEmptyingTheOutput(): void
+    {
+        $buffer = new BufferedOutput();
+
+        (new ErrorGitlabFormatter())->formatErrors(
+            FormatterDataProvider::makeOneViolation(pathname: "caf\xE9.php", message: "caf\xE9"),
+            $buffer,
+        );
+
+        /** @var list<array{description: string, location: array{path: string}}> $decoded */
+        $decoded = json_decode($buffer->fetch(), true);
+
+        self::assertSame("caf\u{FFFD}", $decoded[0]['description']);
+        self::assertSame("caf\u{FFFD}.php", $decoded[0]['location']['path']);
+    }
 }
