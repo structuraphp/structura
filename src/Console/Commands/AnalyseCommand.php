@@ -10,6 +10,7 @@ use StructuraPhp\Structura\Concerns\Console\Version;
 use StructuraPhp\Structura\Configs\StructuraConfig;
 use StructuraPhp\Structura\Console\Dtos\AnalyseDto;
 use StructuraPhp\Structura\Console\Enums\AnalyseOption;
+use StructuraPhp\Structura\Console\Enums\CommonOption;
 use StructuraPhp\Structura\Contracts\ErrorFormatterInterface;
 use StructuraPhp\Structura\Contracts\ProgressFormatterInterface;
 use StructuraPhp\Structura\Enums\ErrorFormatterType;
@@ -35,6 +36,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\StreamableInputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Filesystem\Filesystem;
@@ -61,7 +63,21 @@ final class AnalyseCommand extends Command
         $this->analyseDto = $this->getAnalyseDto($input);
 
         if (!\file_exists($this->analyseDto->configPath)) {
+            // a path given on purpose is never replaced by the init: a typo must not pass silently
+            if ($input->hasParameterOption(['--' . CommonOption::Config->value, '-' . CommonOption::Config->shortcut()])) {
+                $io->error(\sprintf('Configuration file "%s" not found.', $this->analyseDto->configPath));
+
+                return self::FAILURE;
+            }
+
+            // the init answers through the input of this command, and keeps its interactivity (-n)
             $initInput = new ArrayInput(['command' => InitCommand::NAME]);
+            $initInput->setInteractive($input->isInteractive());
+            $stream = $input instanceof StreamableInputInterface ? $input->getStream() : null;
+            if (\is_resource($stream)) {
+                $initInput->setStream($stream);
+            }
+
             $this->getApplication()?->doRun($initInput, $output);
 
             $io->success('Relaunch the command to run your tests');
