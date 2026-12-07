@@ -88,7 +88,7 @@ final class ErrorJsonFormatter implements ErrorFormatterInterface
         }
 
         $output->writeln(
-            (string) json_encode($json, JSON_UNESCAPED_UNICODE),
+            (string) json_encode($json, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
             OutputInterface::OUTPUT_RAW,
         );
 
