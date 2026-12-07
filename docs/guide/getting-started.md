@@ -8,9 +8,9 @@ Structura is an architectural testing tool for PHP, designed to help developers 
 
 ### PHP Version
 
-| PHP Version            | Structura 0.x |
-|------------------------|---------------|
-| <= 8.1                 | ✗ Unsupported |
+| PHP Version                 | Structura 0.x |
+|-----------------------------|---------------|
+| <= 8.1                      | ✗ Unsupported |
 | 8.2 / 8.3 / 8.4 / 8.5 / 8.6 | ✓ Supported   |
 
 ## Installation
