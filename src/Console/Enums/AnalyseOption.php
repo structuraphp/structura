@@ -46,6 +46,9 @@ enum AnalyseOption: string
         };
     }
 
+    /**
+     * @return int<0, 127>
+     */
     public function mode(): int
     {
         return match ($this) {
