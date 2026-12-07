@@ -34,7 +34,7 @@ class ToBeAttributesTest extends TestCase
                 static fn (Expr $assert): Expr => $assert->toBeAttributes($flag),
             );
 
-        self::assertRulesPass($rules, 'to be attribute');
+        self::assertRulesPass($rules, 'to be attributes');
     }
 
     public static function getClassLikeForPass(): Generator

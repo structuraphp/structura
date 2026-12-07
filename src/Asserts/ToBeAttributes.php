@@ -29,7 +29,7 @@ final readonly class ToBeAttributes implements ExprInterface
 
     public function __toString(): string
     {
-        return 'to be attribute';
+        return 'to be attributes';
     }
 
     public function assert(ClassDescription $class): bool

@@ -35,7 +35,7 @@ final readonly class ToUseDeclare implements ExprScriptInterface
         return [
             new ViolationValueObject(
                 \sprintf(
-                    'Resource <promote>%s</promote> must use declaration <promote>%s=%s</promote>',
+                    'Resource <promote>%s</promote> must use declare <promote>%s=%s</promote>',
                     $description->getResourceName(),
                     $this->key,
                     $this->value,
