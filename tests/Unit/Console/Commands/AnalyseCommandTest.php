@@ -7,10 +7,12 @@ namespace StructuraPhp\Structura\Tests\Unit\Console\Commands;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use StructuraPhp\Structura\Console\Commands\AnalyseCommand;
 use StructuraPhp\Structura\Console\Kernel;
 use StructuraPhp\Structura\Services\BaselineService;
+use StructuraPhp\Structura\Tests\Helper\Sandbox;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
@@ -23,6 +25,8 @@ use Symfony\Component\Filesystem\Filesystem;
 #[CoversClass(AnalyseCommand::class)]
 final class AnalyseCommandTest extends TestCase
 {
+    use Sandbox;
+
     private const STALE = 'no longer matches any violation';
 
     private const BASELINE = 'structura-baseline.php';
@@ -163,6 +167,62 @@ final class AnalyseCommandTest extends TestCase
         yield 'stop on warning' => [['--stop-on-warning' => true]];
 
         yield 'stop on notice' => [['--stop-on-notice' => true]];
+    }
+
+    /**
+     * A typo in --config must not pass silently: the interactive init is only for the default path.
+     */
+    #[TestWith(['--config'])]
+    #[TestWith(['-c'])]
+    public function testMissingConfigFileFails(string $option): void
+    {
+        $config = $this->directory . '/missing.php';
+
+        $tester = new CommandTester((new Kernel())->find(AnalyseCommand::NAME));
+        $tester->execute([$option => $config, '--no-progress' => true]);
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertStringContainsString(
+            sprintf('Configuration file "%s" not found.', $config),
+            (string) preg_replace('/\s+/', ' ', $tester->getDisplay()),
+        );
+        self::assertFileDoesNotExist($config);
+    }
+
+    public function testMissingDefaultConfigProposesInit(): void
+    {
+        $this->enterSandbox();
+
+        try {
+            // the default --config is the working directory at the time the kernel is built
+            $tester = new CommandTester((new Kernel())->find(AnalyseCommand::NAME));
+            $tester->setInputs(['no']);
+            $tester->execute([]);
+
+            self::assertStringContainsString('Should we generate it for you?', $tester->getDisplay());
+            self::assertStringContainsString('Relaunch the command to run your tests', $tester->getDisplay());
+            self::assertFileDoesNotExist($this->sandbox . '/structura.php');
+        } finally {
+            $this->leaveSandbox();
+        }
+    }
+
+    /**
+     * With --no-interaction, the init asks nothing: it takes its default answer.
+     */
+    public function testMissingDefaultConfigWithoutInteractionAsksNothing(): void
+    {
+        $this->enterSandbox();
+
+        try {
+            $tester = new CommandTester((new Kernel())->find(AnalyseCommand::NAME));
+            $tester->execute([], ['interactive' => false]);
+
+            self::assertStringNotContainsString('Should we generate it for you?', $tester->getDisplay());
+            self::assertFileExists($this->sandbox . '/structura.php');
+        } finally {
+            $this->leaveSandbox();
+        }
     }
 
     public function testMissingBaselineFileFails(): void
