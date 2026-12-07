@@ -50,7 +50,7 @@ final class ToUseDeclareTest extends TestCase
 
         self::assertRulesViolation(
             $rules,
-            'Resource <promote>Foo</promote> must use declaration <promote>ticks=1</promote>',
+            'Resource <promote>Foo</promote> must use declare <promote>ticks=1</promote>',
         );
     }
 
@@ -95,7 +95,7 @@ final class ToUseDeclareTest extends TestCase
 
         self::assertRulesViolation(
             $rules,
-            'Resource <promote>Foo</promote> must use declaration <promote>strict_types=1</promote>',
+            'Resource <promote>Foo</promote> must use declare <promote>strict_types=1</promote>',
         );
     }
 
@@ -115,7 +115,7 @@ final class ToUseDeclareTest extends TestCase
         self::assertRulesViolation(
             $rules,
             sprintf(
-                'Resource <promote>%s</promote> must use declaration <promote>strict_types=1</promote>',
+                'Resource <promote>%s</promote> must use declare <promote>strict_types=1</promote>',
                 $exceptName,
             ),
         );
@@ -147,7 +147,7 @@ final class ToUseDeclareTest extends TestCase
 
         self::assertRulesViolation(
             $rules,
-            'Resource <promote>Foo</promote> must use declaration <promote>strict_types=1</promote>',
+            'Resource <promote>Foo</promote> must use declare <promote>strict_types=1</promote>',
             $line,
         );
     }
@@ -207,7 +207,7 @@ final class ToUseDeclareTest extends TestCase
 
         self::assertRulesViolation(
             $rules,
-            'Resource <promote>tmp/run_0.php</promote> must use declaration <promote>strict_types=1</promote>',
+            'Resource <promote>tmp/run_0.php</promote> must use declare <promote>strict_types=1</promote>',
             2,
         );
     }

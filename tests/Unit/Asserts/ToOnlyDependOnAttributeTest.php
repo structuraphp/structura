@@ -73,7 +73,7 @@ final class ToOnlyDependOnAttributeTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>Foo</promote> must only use attributes from these namespaces %s, %s but uses attributes <fire>%s</fire>',
+                'Resource <promote>Foo</promote> must only use attributes from these namespaces <promote>%s, %s</promote> but uses attributes <fire>%s</fire>',
                 SensitiveParameter::class,
                 'Dependencies\Acme\.*',
                 'BadAttribute',
@@ -116,13 +116,13 @@ final class ToOnlyDependOnAttributeTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only use attributes from these namespaces %s, %s but uses attributes <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only use attributes from these namespaces <promote>%s, %s</promote> but uses attributes <fire>%s</fire>',
                     SensitiveParameter::class,
                     'Dependencies\Acme\.*',
                     'BadAttribute1',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only use attributes from these namespaces %s, %s but uses attributes <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only use attributes from these namespaces <promote>%s, %s</promote> but uses attributes <fire>%s</fire>',
                     SensitiveParameter::class,
                     'Dependencies\Acme\.*',
                     'BadAttribute2',

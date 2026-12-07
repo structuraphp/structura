@@ -75,7 +75,7 @@ final class ToOnlyDependOnUseTraitTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>Foo</promote> must only use traits from these namespaces %s, %s but uses <fire>%s</fire>',
+                'Resource <promote>Foo</promote> must only use traits from these namespaces <promote>%s, %s</promote> but uses <fire>%s</fire>',
                 HasFactory::class,
                 'Dependencies\Acme\.*',
                 'BadTrait',
@@ -109,13 +109,13 @@ final class ToOnlyDependOnUseTraitTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only use traits from these namespaces %s, %s but uses <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only use traits from these namespaces <promote>%s, %s</promote> but uses <fire>%s</fire>',
                     HasFactory::class,
                     'Dependencies\Acme\.*',
                     'BadTrait1',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only use traits from these namespaces %s, %s but uses <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only use traits from these namespaces <promote>%s, %s</promote> but uses <fire>%s</fire>',
                     HasFactory::class,
                     'Dependencies\Acme\.*',
                     'BadTrait2',

@@ -106,22 +106,22 @@ final class ToOnlyDependOnTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'Depend\Bap',
                     'ArrayAccess',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'Depend\Bap',
                     'Depend\Bar',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'Depend\Bap',
                     'Exception',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'Depend\Bap',
                     'Stringable',
                 ),
@@ -174,25 +174,25 @@ final class ToOnlyDependOnTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>%s</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'Depend\Bap',
                     'ArrayAccess',
                 ),
                 \sprintf(
-                    'Resource <promote>%s</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'Depend\Bap',
                     'Depend\Bar',
                 ),
                 \sprintf(
-                    'Resource <promote>%s</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'Depend\Bap',
                     'Exception',
                 ),
                 \sprintf(
-                    'Resource <promote>%s</promote> must only depend on these namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only depend on these namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     $exceptName,
                     'Depend\Bap',
                     'Stringable',
@@ -256,7 +256,7 @@ final class ToOnlyDependOnTest extends TestCase
 
         self::assertRulesViolation(
             $rules,
-            'Resource <promote>Foo</promote> must only depend on these namespaces ArrayAccess but depends on <fire>Countable</fire>',
+            'Resource <promote>Foo</promote> must only depend on these namespaces <promote>ArrayAccess</promote> but depends on <fire>Countable</fire>',
         );
     }
 }

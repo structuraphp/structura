@@ -58,7 +58,7 @@ final readonly class ToOnlyDependOnImplementation implements ExprInterface
         foreach ($violations as $violation) {
             $results[] = new ViolationValueObject(
                 \sprintf(
-                    'Resource <promote>%s</promote> must only implement interfaces from these namespaces %s but implements <fire>%s</fire>',
+                    'Resource <promote>%s</promote> must only implement interfaces from these namespaces <promote>%s</promote> but implements <fire>%s</fire>',
                     $class->getResourceName(),
                     $authorisedDependence,
                     $violation,

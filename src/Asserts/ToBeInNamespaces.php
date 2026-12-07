@@ -42,7 +42,7 @@ final readonly class ToBeInNamespaces implements ExprInterface
         return [
             new ViolationValueObject(
                 \sprintf(
-                    'Resource <promote>%s</promote> to be in one of the namespaces <promote>%s</promote>',
+                    'Resource <promote>%s</promote> must be in one of the namespaces <promote>%s</promote>',
                     $class->getResourceName(),
                     implode(', ', $this->patterns),
                 ),

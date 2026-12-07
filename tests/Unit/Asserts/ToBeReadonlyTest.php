@@ -45,7 +45,7 @@ final class ToBeReadonlyTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>%s</promote> must be a read-only class',
+                'Resource <promote>%s</promote> must be a readonly class',
                 $exceptName,
             ),
         );

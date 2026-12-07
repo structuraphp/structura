@@ -34,7 +34,7 @@ final readonly class ToHavePrefix implements ExprInterface
             new ViolationValueObject(
                 \sprintf(
                     'Resource name <promote>%s</promote> must start with <promote>%s</promote>',
-                    $class->getResourceName(),
+                    $class->name ?? $class->getResourceName(),
                     $this->prefix,
                 ),
                 $this::class,

@@ -71,7 +71,7 @@ final class ToNotDependOnPhpDocTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces %s, %s but depends on <fire>%s</fire>',
+                'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                 ArrayAccess::class,
                 'Forbidden\.*',
                 $violation,
@@ -121,7 +121,7 @@ final class ToNotDependOnPhpDocTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces %s, %s but depends on <fire>%s</fire>',
+                'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                 ArrayAccess::class,
                 Stringable::class,
                 ArrayAccess::class,
@@ -159,12 +159,12 @@ final class ToNotDependOnPhpDocTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'Forbidden\.*',
                     'Forbidden\Aaa',
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces <promote>%s</promote> but depends on <fire>%s</fire>',
                     'Forbidden\.*',
                     'Forbidden\Zzz',
                 ),
@@ -204,13 +204,13 @@ final class ToNotDependOnPhpDocTest extends TestCase
             $rules,
             [
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces %s, %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                     ArrayAccess::class,
                     'Forbidden\.*',
                     ArrayAccess::class,
                 ),
                 \sprintf(
-                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces %s, %s but depends on <fire>%s</fire>',
+                    'Resource <promote>Foo</promote> must not depend on these phpDoc namespaces <promote>%s, %s</promote> but depends on <fire>%s</fire>',
                     ArrayAccess::class,
                     'Forbidden\.*',
                     'Forbidden\Bar',
