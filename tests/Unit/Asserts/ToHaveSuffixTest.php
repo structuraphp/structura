@@ -79,5 +79,7 @@ final class ToHaveSuffixTest extends TestCase
         yield 'interface' => ['<?php interface Foo {}'];
 
         yield 'trait' => ['<?php trait Foo {}'];
+
+        yield 'namespaced class' => ['<?php namespace App\Models; class User {}', 'User'];
     }
 }

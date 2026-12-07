@@ -64,7 +64,7 @@ class ToBeInNamespacesTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>%s</promote> to be in one of the namespaces <promote>%s</promote>',
+                'Resource <promote>%s</promote> must be in one of the namespaces <promote>%s</promote>',
                 $exceptName,
                 'Acme\Foo',
             ),

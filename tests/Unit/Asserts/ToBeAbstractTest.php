@@ -45,7 +45,7 @@ final class ToBeAbstractTest extends TestCase
         self::assertRulesViolation(
             $rules,
             \sprintf(
-                'Resource <promote>%s</promote> be an abstract class',
+                'Resource <promote>%s</promote> must be an abstract class',
                 $exceptName,
             ),
         );
