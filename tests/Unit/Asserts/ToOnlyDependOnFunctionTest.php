@@ -188,4 +188,53 @@ class ToOnlyDependOnFunctionTest extends TestCase
             [6, 5],
         ];
     }
+
+    #[DataProvider('getFunctionsOutsideSeveralPatterns')]
+    public function testShouldFailWhenOnlyAPartOfTheNameMatchesOnePattern(string $function): void
+    {
+        $rules = $this
+            ->allClasses()
+            ->fromRaw(\sprintf('<?php class Foo { public function bar() { %s("x"); } }', $function))
+            ->should(
+                static fn (Expr $assert): Expr => $assert
+                    ->toOnlyDependOnFunction(
+                        names: [],
+                        patterns: ['array_.+', 'str_.+', 'sprintf'],
+                    ),
+            );
+
+        self::assertRulesViolation(
+            $rules,
+            \sprintf(
+                'Resource <promote>Foo</promote> must only depend on functions <promote>array_.+, str_.+, sprintf</promote> but depends on <fire>%s</fire>',
+                $function,
+            ),
+        );
+    }
+
+    public static function getFunctionsOutsideSeveralPatterns(): Generator
+    {
+        yield 'contains a pattern' => ['mb_str_split'];
+
+        yield 'ends like the last pattern' => ['vsprintf'];
+    }
+
+    public function testToOnlyDependOnFunctionWithSeveralPatterns(): void
+    {
+        $rules = $this
+            ->allClasses()
+            ->fromRaw('<?php class Foo { public function bar() { array_merge([]); str_contains("a", "b"); sprintf("x"); } }')
+            ->should(
+                static fn (Expr $assert): Expr => $assert
+                    ->toOnlyDependOnFunction(
+                        names: [],
+                        patterns: ['array_.+', 'str_.+', 'sprintf'],
+                    ),
+            );
+
+        self::assertRulesPass(
+            $rules,
+            'to only depend on function <promote>array_.+, str_.+, sprintf</promote>',
+        );
+    }
 }

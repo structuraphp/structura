@@ -84,4 +84,28 @@ class ToNotBeInNamespacesTest extends TestCase
 
         yield 'trait' => ['<?php namespace Acme\Bar; trait Foo {}'];
     }
+
+    #[DataProvider('getNamespaceOutsideSeveralPatterns')]
+    public function testToNotBeInNamespacesWithSeveralPatterns(string $raw): void
+    {
+        $rules = $this
+            ->allClasses()
+            ->fromRaw($raw)
+            ->should(
+                static fn (Expr $assert): Expr => $assert
+                    ->toNotBeInNamespaces(['Acme\Foo', 'Acme\Bar']),
+            );
+
+        self::assertRulesPass(
+            $rules,
+            'to not be in one of the namespaces <promote>Acme\Foo, Acme\Bar</promote>',
+        );
+    }
+
+    public static function getNamespaceOutsideSeveralPatterns(): Generator
+    {
+        yield 'starts like the first pattern' => ['<?php namespace Acme; class FooBar {}'];
+
+        yield 'ends like the last pattern' => ['<?php namespace Legacy\Acme; class Bar {}'];
+    }
 }

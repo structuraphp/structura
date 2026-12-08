@@ -261,4 +261,23 @@ class ToNotDependOnFunctionTest extends TestCase
             [1, 1],
         );
     }
+
+    public function testNotDependOnFunctionWithSeveralPatternsMatchesWholeNamesOnly(): void
+    {
+        $rules = $this
+            ->allClasses()
+            ->fromRaw('<?php class Foo { public function bar() { mb_str_split("x"); vsprintf("%s", []); } }')
+            ->should(
+                static fn (Expr $assert): Expr => $assert
+                    ->toNotDependOnFunction(
+                        names: [],
+                        patterns: ['array_.+', 'str_.+', 'sprintf'],
+                    ),
+            );
+
+        self::assertRulesPass(
+            $rules,
+            'to not depend on function <promote>array_.+, str_.+, sprintf</promote>',
+        );
+    }
 }

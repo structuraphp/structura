@@ -84,4 +84,55 @@ class ToBeInNamespacesTest extends TestCase
 
         yield 'trait' => ['<?php namespace Acme\Bar; trait Foo {}'];
     }
+
+    #[DataProvider('getNamespaceOutsideSeveralPatterns')]
+    public function testShouldFailWhenOnlyAPartOfTheNameMatchesOnePattern(string $raw, string $exceptName): void
+    {
+        $rules = $this
+            ->allClasses()
+            ->fromRaw($raw)
+            ->should(
+                static fn (Expr $assert): Expr => $assert
+                    ->toBeInNamespaces(['Acme\Foo', 'Acme\Bar']),
+            );
+
+        self::assertRulesViolation(
+            $rules,
+            \sprintf(
+                'Resource <promote>%s</promote> must be in one of the namespaces <promote>Acme\Foo, Acme\Bar</promote>',
+                $exceptName,
+            ),
+        );
+    }
+
+    public static function getNamespaceOutsideSeveralPatterns(): Generator
+    {
+        yield 'starts like the first pattern' => ['<?php namespace Acme; class FooBar {}', 'Acme\FooBar'];
+
+        yield 'ends like the last pattern' => ['<?php namespace Legacy\Acme; class Bar {}', 'Legacy\Acme\Bar'];
+    }
+
+    #[DataProvider('getNamespaceInsideSeveralPatterns')]
+    public function testToBeInNamespacesWithSeveralPatterns(string $raw): void
+    {
+        $rules = $this
+            ->allClasses()
+            ->fromRaw($raw)
+            ->should(
+                static fn (Expr $assert): Expr => $assert
+                    ->toBeInNamespaces(['Acme\Foo', 'Acme\Bar']),
+            );
+
+        self::assertRulesPass(
+            $rules,
+            'to be in one of the namespaces <promote>Acme\Foo, Acme\Bar</promote>',
+        );
+    }
+
+    public static function getNamespaceInsideSeveralPatterns(): Generator
+    {
+        yield 'first pattern' => ['<?php namespace Acme; class Foo {}'];
+
+        yield 'last pattern' => ['<?php namespace Acme; class Bar {}'];
+    }
 }
