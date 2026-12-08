@@ -93,7 +93,7 @@ final class ExecuteService
     private function parseFiles(array $paths): Generator
     {
         foreach ($paths as $path) {
-            yield from $this->parseService->parseRaw((new SplFileInfo($path, '', ''))->getContents(), $path);
+            yield from $this->parseFile((new SplFileInfo($path, '', ''))->getContents(), $path);
         }
     }
 
@@ -103,7 +103,22 @@ final class ExecuteService
     private function parseRawFiles(): Generator
     {
         foreach ($this->ruleValueObject->raws as $path => $raw) {
+            yield from $this->parseFile($raw, $path);
+        }
+    }
+
+    /**
+     * A generator that throws is over: the parse error is caught here, per file, so that the files
+     * sorted after the invalid one are still produced. It is reported as a notice.
+     *
+     * @return Generator<ClassDescription|ScriptDescription>
+     */
+    private function parseFile(string $raw, string $path): Generator
+    {
+        try {
             yield from $this->parseService->parseRaw($raw, $path);
+        } catch (EventException $eventException) {
+            $this->dispatcher->dispatch($eventException->event);
         }
     }
 
@@ -119,17 +134,13 @@ final class ExecuteService
 
         $this->injectPathResolvers($assertions);
 
-        try {
-            /** @var ScriptDescription $description */
-            foreach ($descriptions as $description) {
-                if ($this->executeThat($description)) {
-                    continue;
-                }
-
-                $this->executeShould($assertions, $description);
+        /** @var ScriptDescription $description */
+        foreach ($descriptions as $description) {
+            if ($this->executeThat($description)) {
+                continue;
             }
-        } catch (EventException $eventException) {
-            $this->dispatcher->dispatch($eventException->event);
+
+            $this->executeShould($assertions, $description);
         }
     }
 

@@ -596,6 +596,61 @@ final class ExecuteServiceTest extends TestCase
     }
 
     /**
+     * A file that cannot be parsed is reported as a notice: the files sorted after it are still analysed.
+     */
+    public function testParseErrorDoesNotStopTheFollowingFiles(): void
+    {
+        $this->enterSandbox();
+
+        try {
+            file_put_contents('A.php', '<?php class A {');
+            file_put_contents('B.php', '<?php class B {}');
+
+            $rule = $this
+                ->allClasses()
+                ->fromDir($this->sandbox)
+                ->should(static fn (Expr $assert): Expr => $assert->toBeFinal())
+                ->getRuleObject();
+
+            (new ExecuteService($this->dispatcher, $rule))->assert();
+
+            $result = $this->builder->getAssertValueObject();
+
+            self::assertSame(
+                [$this->sandbox . '/B.php'],
+                array_column(array_merge(...array_values($result->violations)), 'pathname'),
+            );
+            self::assertCount(1, $result->notices);
+            self::assertStringContainsString($this->sandbox . '/A.php', array_key_first($result->notices));
+        } finally {
+            $this->leaveSandbox();
+        }
+    }
+
+    public function testParseErrorDoesNotStopTheFollowingRawFiles(): void
+    {
+        $rule = $this
+            ->allClasses()
+            ->fromRawMultiple([
+                'a.php' => '<?php class A {',
+                'b.php' => '<?php class B {}',
+            ])
+            ->should(static fn (Expr $assert): Expr => $assert->toBeFinal())
+            ->getRuleObject();
+
+        (new ExecuteService($this->dispatcher, $rule))->assert();
+
+        $result = $this->builder->getAssertValueObject();
+
+        self::assertSame(
+            ['b.php'],
+            array_column(array_merge(...array_values($result->violations)), 'pathname'),
+        );
+        self::assertCount(1, $result->notices);
+        self::assertStringContainsString('a.php', array_key_first($result->notices));
+    }
+
+    /**
      * @param array<string, array<int, string>> $rules
      */
     private function baseline(array $rules): BaselineService
