@@ -23,6 +23,7 @@ final readonly class RuleValueObject
         public ?Except $except,
         public AbstractExpr $should,
         public array $pathResolvers = [],
+        public ?string $missingDirectory = null,
     ) {}
 
     public function getDescriptorType(): DescriptorType

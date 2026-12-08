@@ -8,7 +8,6 @@ use ReflectionClass;
 use ReflectionMethod;
 use StructuraPhp\Structura\Attributes\TestDox;
 use StructuraPhp\Structura\Builder\AssertBuilder;
-use StructuraPhp\Structura\Exception\Console\EventException;
 use StructuraPhp\Structura\Exception\Console\StopOnException;
 use StructuraPhp\Structura\Testing\TestBuilder;
 use StructuraPhp\Structura\ValueObjects\AnalyseTestValueObject;
@@ -96,8 +95,6 @@ final class AnalyseService
             $this->dispatcher->addSubscriber($assertBuilder);
             $this->dispatcher->setCurrentSource($sourceTest);
 
-            $ruleValueObjects = [];
-
             try {
                 /** @var callable $callable */
                 $callable = [$instance, $method->getName()];
@@ -105,10 +102,6 @@ final class AnalyseService
                 \call_user_func($callable);
 
                 $ruleValueObjects = $this->executeAssertions($instance, $sourceTest);
-            } catch (EventException $eventException) {
-                $instance->getRules();
-
-                $this->dispatcher->dispatch($eventException->event);
             } finally {
                 $this->dispatcher->setCurrentSource(null);
                 $this->dispatcher->removeSubscriber($assertBuilder);

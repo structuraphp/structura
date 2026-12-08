@@ -8,8 +8,6 @@ use Closure;
 use StructuraPhp\Structura\AbstractExpr;
 use StructuraPhp\Structura\Contracts\FinderInterface;
 use StructuraPhp\Structura\Contracts\ThatInterface;
-use StructuraPhp\Structura\Events\NoticeEvent;
-use StructuraPhp\Structura\Exception\Console\EventException;
 use StructuraPhp\Structura\Expr;
 use StructuraPhp\Structura\ExprScript;
 use Symfony\Component\Finder\Exception\DirectoryNotFoundException;
@@ -65,16 +63,10 @@ readonly class AllClasses implements FinderInterface
                 ->name('*.php')
                 ->in($dirs);
         } catch (DirectoryNotFoundException $directoryNotFoundException) {
-            $dirLabel = is_array($dirs) ? implode(', ', $dirs) : $dirs;
+            // not thrown: the other rules of the method must still be executed
+            $this->ruleBuilder->setMissingDirectory(is_array($dirs) ? implode(', ', $dirs) : $dirs);
 
-            throw new EventException(
-                new NoticeEvent(
-                    key: $dirLabel,
-                    message: sprintf('Directory not found: "%s". Assertions were skipped.', $dirLabel),
-                ),
-                $directoryNotFoundException->getCode(),
-                $directoryNotFoundException,
-            );
+            return new FinderBuilder($this->ruleBuilder, $this->abstractExpr);
         }
 
         if ($closure instanceof Closure) {

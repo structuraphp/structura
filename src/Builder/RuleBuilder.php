@@ -16,6 +16,8 @@ class RuleBuilder
 
     public ?Finder $finder = null;
 
+    public ?string $missingDirectory = null;
+
     public ?AbstractExpr $that = null;
 
     public AbstractExpr $should;
@@ -40,6 +42,16 @@ class RuleBuilder
     public function setFinder(Finder $finder): self
     {
         $this->finder = $finder;
+
+        return $this;
+    }
+
+    /**
+     * The directory of the rule does not exist: the rule is kept, and reported when it is executed.
+     */
+    public function setMissingDirectory(string $directory): self
+    {
+        $this->missingDirectory = $directory;
 
         return $this;
     }
@@ -84,6 +96,7 @@ class RuleBuilder
             except: $this->except,
             should: $this->should,
             pathResolvers: $this->pathResolvers,
+            missingDirectory: $this->missingDirectory,
         );
     }
 }
