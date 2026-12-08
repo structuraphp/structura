@@ -86,6 +86,8 @@ final class ClassDescriptionVisitor extends NodeVisitorAbstract
 
     private int $classDeep = 0;
 
+    private bool $hasClassLike = false;
+
     /** @var array<int,Class_> */
     private array $anonymousClasses = [];
 
@@ -105,6 +107,7 @@ final class ClassDescriptionVisitor extends NodeVisitorAbstract
         $this->attrGroups = [];
         $this->class = null;
         $this->classDeep = 0;
+        $this->hasClassLike = false;
         $this->classType = ClassType::Class_;
         $this->constants = [];
         $this->properties = [];
@@ -114,7 +117,6 @@ final class ClassDescriptionVisitor extends NodeVisitorAbstract
         $this->includes = [];
         $this->inRootReturn = false;
         $this->interfaces = null;
-        $this->lines = 0;
         $this->methods = null;
         $this->name = null;
         $this->namespace = null;
@@ -136,6 +138,13 @@ final class ClassDescriptionVisitor extends NodeVisitorAbstract
 
     public function afterTraverse(array $nodes): null
     {
+        // a file without any class-like is not a class: the caller reports it
+        if (!$this->hasClassLike) {
+            $this->class = null;
+
+            return null;
+        }
+
         if (!$this->class instanceof ClassDescription) {
             $this->class = new ClassDescription(
                 namespace: $this->namespace,
@@ -183,6 +192,7 @@ final class ClassDescriptionVisitor extends NodeVisitorAbstract
 
         if ($node instanceof ClassLike && $this->classDeep === 0) {
             $this->classDeep++;
+            $this->hasClassLike = true;
 
             $this->namespace = $node->namespacedName?->toString() ?? '';
             $this->name = $node->name?->name;

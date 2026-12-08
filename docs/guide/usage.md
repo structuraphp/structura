@@ -67,7 +67,7 @@ final class TestDto extends TestBuilder
 
 ### `allClasses()`
 
-Analysis of classes. A class **MUST** be present, otherwise an exception is raised.
+Analysis of classes. A file without any class is skipped and reported as a notice.
 
 ```php
 $this->allClasses()
