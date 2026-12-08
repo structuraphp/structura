@@ -32,6 +32,11 @@ final class ProgressTextFormatter implements ProgressFormatterInterface
             $this->headOutput($data);
 
             foreach ($data->ruleValueObjects as $ruleValueObject) {
+                // nothing to describe: the notice of the missing directory is printed with the assertions
+                if ($ruleValueObject->missingDirectory !== null) {
+                    continue;
+                }
+
                 $this->fromOutput($ruleValueObject->finder, $ruleValueObject->raws);
                 $this->thatOutput($ruleValueObject->that);
             }

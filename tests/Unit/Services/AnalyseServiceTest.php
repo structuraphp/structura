@@ -20,6 +20,7 @@ use StructuraPhp\Structura\Tests\Feature\TestAssert;
 use StructuraPhp\Structura\Tests\Feature\TestConfig;
 use StructuraPhp\Structura\Tests\Feature\TestController;
 use StructuraPhp\Structura\Tests\Feature\TestEmpty;
+use StructuraPhp\Structura\Tests\Helper\MissingDirectoryTestBuilder;
 use StructuraPhp\Structura\Tests\Helper\OneViolationTestBuilder;
 use StructuraPhp\Structura\Tests\Helper\ThrowingTestBuilder;
 use StructuraPhp\Structura\Tests\Helper\TwoRulesTestBuilder;
@@ -192,14 +193,29 @@ final class AnalyseServiceTest extends TestCase
         self::assertCount(2, $result->analyseTestValueObjects[0]->ruleValueObjects);
     }
 
-    public function testNoticesDoNotStopByDefaultAndRulesAreResetAfterEventException(): void
+    public function testNoticesDoNotStopByDefaultAndEachMethodKeepsItsOwnRules(): void
     {
         $service = new AnalyseService(new AnalysisDispatcher());
         $result = $service->analyse(microtime(true), TestEmpty::class);
 
         self::assertSame(2, $result->countNotice);
-        self::assertCount(0, $result->analyseTestValueObjects[0]->ruleValueObjects);
+        self::assertCount(1, $result->analyseTestValueObjects[0]->ruleValueObjects);
         self::assertCount(1, $result->analyseTestValueObjects[1]->ruleValueObjects);
+    }
+
+    public function testMissingDirectoryDoesNotLoseTheOtherRulesOfTheMethod(): void
+    {
+        $service = new AnalyseService(new AnalysisDispatcher());
+        $result = $service->analyse(microtime(true), MissingDirectoryTestBuilder::class);
+
+        self::assertSame(1, $result->countViolation);
+        self::assertSame(1, $result->countNotice);
+        self::assertCount(2, $result->analyseTestValueObjects[0]->ruleValueObjects);
+        self::assertCount(1, $result->analyseTestValueObjects[1]->ruleValueObjects);
+        self::assertSame(
+            ['Directory not found: "tests/Fixture/DoesNotExist". Assertions were skipped.'],
+            array_values($result->analyseTestValueObjects[0]->assertValueObject->notices),
+        );
     }
 
     public function testCountsAreSummedOverAllAnalysedTests(): void

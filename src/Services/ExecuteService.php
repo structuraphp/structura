@@ -43,6 +43,18 @@ final class ExecuteService
 
     public function assert(): void
     {
+        if ($this->ruleValueObject->missingDirectory !== null) {
+            $this->dispatcher->dispatch(new NoticeEvent(
+                key: $this->ruleValueObject->missingDirectory,
+                message: sprintf(
+                    'Directory not found: "%s". Assertions were skipped.',
+                    $this->ruleValueObject->missingDirectory,
+                ),
+            ));
+
+            return;
+        }
+
         $paths = $this->ruleValueObject->finder instanceof Finder
             ? $this->listPaths($this->ruleValueObject->finder)
             : null;
