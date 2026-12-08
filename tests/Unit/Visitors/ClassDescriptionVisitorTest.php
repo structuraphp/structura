@@ -149,7 +149,6 @@ final class ClassDescriptionVisitorTest extends TestCase
         ];
 
         $next = [
-            'script' => '<?php echo 1;',
             'class' => '<?php class Bar {}',
             'assigned anonymous class' => '<?php $foo = new class {};',
         ];
@@ -220,12 +219,50 @@ final class ClassDescriptionVisitorTest extends TestCase
         self::assertSame([], $visitor->getClass()?->anonymousClasses);
     }
 
-    public function testScriptWithoutClassHasNoLine(): void
+    /**
+     * A file without any class-like is not described as a class: the caller reports it.
+     */
+    #[DataProvider('getFilesWithoutClassProvider')]
+    public function testFileWithoutClassHasNoDescription(string $raw): void
     {
         $visitor = new ClassDescriptionVisitor();
-        $this->traverse($visitor, "<?php\n\necho 1;");
+        $this->traverse($visitor, $raw);
 
-        self::assertSame(0, $visitor->getClass()?->lines);
+        self::assertNull($visitor->getClass());
+    }
+
+    #[DataProvider('getFilesWithoutClassProvider')]
+    public function testFileWithoutClassDoesNotKeepThePreviousClass(string $raw): void
+    {
+        $visitor = new ClassDescriptionVisitor();
+        $this->traverse($visitor, '<?php namespace App; final class Foo {}');
+        self::assertInstanceOf(ClassDescription::class, $visitor->getClass());
+
+        $this->traverse($visitor, $raw);
+
+        self::assertNull($visitor->getClass());
+    }
+
+    /**
+     * @return Generator<string, array{string}>
+     */
+    public static function getFilesWithoutClassProvider(): Generator
+    {
+        yield 'echo' => ['<?php echo 1;'];
+
+        yield 'function' => ['<?php function h() {}'];
+
+        yield 'array return' => ['<?php return [];'];
+
+        yield 'empty file' => ['<?php'];
+
+        yield 'only declare' => ['<?php declare(strict_types=1);'];
+
+        yield 'namespaced function' => ['<?php namespace App; function h() {}'];
+
+        yield 'namespaced echo' => ['<?php namespace App\Sub; echo 1;'];
+
+        yield 'braced namespace' => ['<?php namespace App { function h() {} }'];
     }
 
     #[DataProvider('getClassLineProvider')]

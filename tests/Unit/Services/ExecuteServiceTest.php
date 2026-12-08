@@ -651,6 +651,49 @@ final class ExecuteServiceTest extends TestCase
     }
 
     /**
+     * A file without any class is reported as a notice and skipped: the other files are still analysed.
+     */
+    public function testFileWithoutClassIsReportedAndSkipped(): void
+    {
+        $rule = $this
+            ->allClasses()
+            ->fromRawMultiple([
+                'helpers.php' => '<?php function h() {}',
+                'b.php' => '<?php class B {}',
+            ])
+            ->should(static fn (Expr $assert): Expr => $assert->toBeFinal())
+            ->getRuleObject();
+
+        (new ExecuteService($this->dispatcher, $rule))->assert();
+
+        $result = $this->builder->getAssertValueObject();
+
+        self::assertSame(
+            ['b.php'],
+            array_column(array_merge(...array_values($result->violations)), 'pathname'),
+        );
+        self::assertCount(1, $result->notices);
+        self::assertStringContainsString('class expected but script found', array_key_first($result->notices));
+        self::assertStringContainsString('helpers.php', array_key_first($result->notices));
+    }
+
+    public function testFileWithoutClassIsAnalysedByScriptRules(): void
+    {
+        $rule = $this
+            ->allScripts()
+            ->fromRaw('<?php function h() {}')
+            ->should(static fn (ExprScript $assert): ExprScript => $assert->toOnlyDependOnFunction(names: ['strlen']))
+            ->getRuleObject();
+
+        (new ExecuteService($this->dispatcher, $rule))->assert();
+
+        $result = $this->builder->getAssertValueObject();
+
+        self::assertSame([], $result->notices);
+        self::assertSame(1, $result->countAssertsSuccess());
+    }
+
+    /**
      * @param array<string, array<int, string>> $rules
      */
     private function baseline(array $rules): BaselineService
