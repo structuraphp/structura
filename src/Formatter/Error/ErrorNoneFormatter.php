@@ -14,7 +14,7 @@ final class ErrorNoneFormatter implements ErrorFormatterInterface
         AnalyseValueObject $analyseValueObject,
         OutputInterface $output,
     ): int {
-        if ($analyseValueObject->countViolation > 0) {
+        if ($analyseValueObject->getViolations() !== []) {
             return self::ERROR;
         }
 

@@ -543,6 +543,59 @@ final class ExecuteServiceTest extends TestCase
     }
 
     /**
+     * @param class-string $className
+     */
+    #[TestWith(['Foo'])]
+    public function testExceptionWarningDoesNotMaskAFailure(string $className): void
+    {
+        $rulesBuilder = $this
+            ->allClasses()
+            ->fromRawMultiple([
+                'a.php' => '<?php class Bar {}',
+                'b.php' => '<?php final class Foo {}',
+            ])
+            ->except(
+                static fn (Except $e): Except => $e
+                    ->byClassname($className, ToBeFinal::class),
+            )
+            ->should(
+                static fn (Expr $assert): Expr => $assert
+                    ->toBeFinal(),
+            );
+
+        (new ExecuteService($this->dispatcher, $rulesBuilder->getRuleObject()))->assert();
+
+        $result = $this->builder->getAssertValueObject();
+
+        self::assertSame(['to be final' => 0], $result->pass);
+        self::assertSame(1, $result->countAssertsFailure());
+        self::assertSame(1, $result->countViolation('to be final'));
+        self::assertSame(1, $result->countWarning('to be final'));
+    }
+
+    public function testASecondRuleWithTheSameLabelDoesNotErasePreviousFailure(): void
+    {
+        $failing = $this
+            ->allClasses()
+            ->fromRaw('<?php class Bar {}')
+            ->should(static fn (Expr $assert): Expr => $assert->toBeFinal());
+
+        $passing = $this
+            ->allClasses()
+            ->fromRaw('<?php final class Foo {}')
+            ->should(static fn (Expr $assert): Expr => $assert->toBeFinal());
+
+        (new ExecuteService($this->dispatcher, $failing->getRuleObject()))->assert();
+        (new ExecuteService($this->dispatcher, $passing->getRuleObject()))->assert();
+
+        $result = $this->builder->getAssertValueObject();
+
+        self::assertSame(['to be final' => 0], $result->pass);
+        self::assertSame(1, $result->countAssertsFailure());
+        self::assertSame(1, $result->countViolation('to be final'));
+    }
+
+    /**
      * @param array<string, array<int, string>> $rules
      */
     private function baseline(array $rules): BaselineService
