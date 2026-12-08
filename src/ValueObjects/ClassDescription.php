@@ -321,7 +321,7 @@ final class ClassDescription extends ScriptDescription
         $pattern = implode('|', $patterns);
 
         return (bool) preg_match(
-            '/^' . $this->customPregQuote($pattern) . '$/',
+            '/^(?:' . $this->customPregQuote($pattern) . ')$/',
             $this->namespace ?? '',
         );
     }

@@ -223,7 +223,7 @@ class ScriptDescription
 
         /** @var array<int,string>|false $match */
         $match = preg_grep(
-            '/^' . $this->customPregQuote($pattern) . '$/',
+            '/^(?:' . $this->customPregQuote($pattern) . ')$/',
             $this->getFunctionDependencies(),
         );
 
@@ -246,7 +246,7 @@ class ScriptDescription
         $pattern = implode('|', $patterns);
 
         return (bool) preg_match(
-            '/^' . $this->customPregQuote($pattern) . '$/',
+            '/^(?:' . $this->customPregQuote($pattern) . ')$/',
             $this->namespace ?? '',
         );
     }
